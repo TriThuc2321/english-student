@@ -42,3 +42,48 @@
 .button {
   @apply rounded-field;
 }
+
+@layer base {
+  * {
+    --scrollbar-thumb: var(--scrollbar);
+    --scrollbar-thumb-hover: color-mix(
+      in oklch,
+      var(--scrollbar),
+      var(--foreground) 25%
+    );
+  }
+
+  /* Chromium ignores ::-webkit-scrollbar once scrollbar-color is set, so keep the standard props Firefox-only */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    background-clip: padding-box;
+    border: 3px solid transparent;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+    border-width: 2px;
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+}
