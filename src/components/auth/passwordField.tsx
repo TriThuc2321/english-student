@@ -3,7 +3,6 @@
 import {
   Description,
   FieldError,
-  Input,
   Label,
   TextField,
   type TextFieldProps,
@@ -11,6 +10,8 @@ import {
 import { useTranslations } from 'next-intl';
 
 import { PASSWORD_RULE } from '@/lib/auth/constants';
+
+import PasswordInput from './passwordInput';
 
 type PasswordFieldProps = Omit<TextFieldProps, 'type' | 'children'> & {
   label: string;
@@ -28,7 +29,6 @@ export default function PasswordField({
   return (
     <TextField
       isRequired
-      type="password"
       autoComplete="new-password"
       maxLength={PASSWORD_RULE.maxLength}
       className="flex flex-col gap-2"
@@ -40,7 +40,7 @@ export default function PasswordField({
       {...props}
     >
       <Label>{label}</Label>
-      <Input className="h-11 text-base" />
+      <PasswordInput />
       {hint && <Description>{hint}</Description>}
       <FieldError />
     </TextField>

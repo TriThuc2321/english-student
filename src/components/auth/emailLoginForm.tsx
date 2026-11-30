@@ -16,6 +16,7 @@ import { FORGOT_PASSWORD_PATH } from '@/lib/auth/constants';
 
 import AuthLink from './authLink';
 import FormErrorAlert from './formErrorAlert';
+import PasswordInput from './passwordInput';
 
 export default function EmailLoginForm() {
   const t = useTranslations('auth');
@@ -44,7 +45,6 @@ export default function EmailLoginForm() {
       <TextField
         isRequired
         name="password"
-        type="password"
         autoComplete="current-password"
         className="flex flex-col gap-2"
       >
@@ -54,7 +54,7 @@ export default function EmailLoginForm() {
             {t('forgotPassword')}
           </AuthLink>
         </div>
-        <Input className="h-11 text-base" />
+        <PasswordInput />
         <FieldError />
       </TextField>
 
